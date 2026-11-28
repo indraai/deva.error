@@ -48,7 +48,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "latest": "npm i @indra.ai/deva@latest --save",
+    "latest": "npm i @indra.ai/deva@latest mongodb@latest --save",
     "test": "node --test"
   },
   "repository": {
@@ -74,7 +74,7 @@
   },
   "dependencies": {
     "@indra.ai/deva": "^1.67.26",
-    "mongodb": "^6.14.2"
+    "mongodb": "^7.9.1"
   },
   "homepage": "https://indra.ai",
   "data": {
