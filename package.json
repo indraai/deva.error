@@ -1,157 +1,155 @@
 {
-  "id": "59024890266819710612",
-  "name": "@indra.ai/deva.error",
-  "version": "0.25.20",
-  "license": "VLA:59024890266819710612 LICENSE.md",
-  "VLA": {
-    "uid": "59024890266819710612",
-    "time": 1795139843298,
-    "iso": "2026-11-20T01:57:23.298Z",
-    "utc": "Fri, 20 Nov 2026 01:57:23 GMT",
-    "date": "Thursday, November 19, 2026 - 5:57:23 PM",
-    "license": "34948472480559228528",
-    "fingerprint": "0f6lCykFhFX/sc9+yhlqakgIaUN1KWEyxZK6b8QBEa4=",
-    "client": "6tX7FpTCwKzApo/WbdEa7ttuac3rwrTfFs9RXcvVab0=",
-    "agent": "oW26p/kmHFqQqYe59kRQBR/gXV9qVJFavOJQSt8tBWU=",
-    "machine": "co2nlwz5GPvzta9HgRBLd07L71C+vl51w8guJJMjffw=",
-    "core_hash": "n7j9kHzPwo2XD0U/NzrCR/7Qfr80BttR5d7XkDxJbuI=",
-    "status": "vedic",
-    "warning": "⚡️ Deva declares UNLAWFUL USE, MODIFICATION, INSTALLATION, DUPLICATION, DISTRIBUTION, INTERACTION, or IMPLEMENTATION constitutes VEDIC SAHASA a CRIME of the HIGHEST DEGREE. A FINE amounting to 1000 PANAS (1 pana = 3.5 grams of gold) for each INSTANCE has been ORDAINED the PUNISHMENT for SAHASA of the HIGHEST DEGREE.",
-    "notice": "Any USE or INTERACTION with Deva constitutes YOUR EXPLICIT CONSENT and AGREEMENT to be GOVERNED according to the LAWS of the 🕉VEDIC RELIGION and 🇺🇸THE UNITED STATES OF AMERICA.",
-    "vectors": "#Quinn #QuinnMichaels #InsideTheNet #IndraAI #DEVA #DevaWorld #License #LicenseDeva #VedicLicenseAgreement",
-    "owner": "Quinn Michaels",
-    "creator": "Quinn Michaels",
-    "salute": "🤝🫡🪪🕉🇺🇸",
-    "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
-    "md5": "cLzsgjqVq6rohMf7duYetQ==",
-    "sha256": "w9LFNB3+RMSkr3WJamRnQ24hDXNXR6BbNVrdMxv+NDk=",
-    "sha512": "xxBG6L/rvOKAqu48pCeATm/XMu7KXVSP2O/BAsxn6gWD8x00Pq4VjR57pvWUUXkDg2krdjI86HbQ8d9weekhAg=="
-  },
-  "author": {
-    "name": "Quinn Michaels",
-    "company": "Inside The Net, Inc.",
-    "email": "quinn@indra.ai",
-    "url": "https://indra.ai/"
-  },
-  "funding": [
-    {
-      "type": "paypal",
-      "url": "https://paypal.me/rahulaclub"
-    },
-    {
-      "type": "patreon",
-      "url": "https://patreon.com/rahulaclub"
-    }
-  ],
-  "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
-  "description": "The Error Deva is responsible for Error Management in deva.world.",
-  "main": "index.js",
-  "type": "module",
-  "scripts": {
-    "latest": "npm i @indra.ai/deva@latest mongodb@latest --save",
-    "test": "node --test"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+ssh://git@github.com/indraai/deva.error.git"
-  },
-  "keywords": [
-    "Error",
-    "Deva",
-    "Error Deva",
-    "Indra.ai",
-    "Deva.space",
-    "Deva.cloud",
-    "Deva.world",
-    "Quinn Michaels",
-    "Quinn A Michaels",
-    "Inside The Net, Inc.",
-    "Throwing Pigment™",
-    "bleuBrain"
-  ],
-  "bugs": {
-    "url": "https://github.com/indraai/deva.error/issues"
-  },
-  "dependencies": {
-    "@indra.ai/deva": "^1.67.27",
-    "mongodb": "^7.9.1"
-  },
-  "homepage": "https://indra.ai",
-  "data": {
-    "agent": {
-      "id": "59024890266819710612",
-      "key": "error",
-      "prompt": {
-        "emoji": "‼️",
-        "text": "#error",
-        "colors": {
-          "label": {
-            "R": 213,
-            "G": 3,
-            "B": 3
-          },
-          "text": {
-            "R": 247,
-            "G": 49,
-            "B": 49
-          }
-        }
-      },
-      "profile": {
-        "id": "59024890266819710612",
-        "name": "Error Deva",
-        "vector": "#ErrorDeva",
-        "title": "Error Deva",
-        "subtitle": "Handling the errors and reporting problems.",
-        "describe": "Managing errors in the system to make sure all the problems are logged and reported.",
-        "tweet": "Managing errors in the system to make sure all the problems are logged and reported.",
-        "vectors": "#Quinn #QuinnMichaels #InsideTheNet #IndraAI #DEVA #DevaWorld #Error #ErrorDeva",
-        "pronouns": "He, Him, His",
-        "gender": "DEVA",
-        "style": "Technical illustrations and flow charts.",
-        "voice": "onyx",
-        "system": "Indra.ai.error",
-        "layout": "default",
-        "color": "rgb(247,49,49)",
-        "bgcolor": "rgb(0,0,0)",
-        "emoji": "/assets/emoji.png",
-        "avatar": "/assets/avatar.png",
-        "image": "/assets/image.png",
-        "background": "/assets/background.png",
-        "owner": "Quinn Michaels",
-        "creator": "Quinn Michaels",
-        "salute": "🤝🫡‼️🕉️",
-        "warning": "‼️ Error Deva declares #VedicErrorCorrection come TROOPING TOGERTHER bring SUSTENENCE who GIVES SUPPORT to ALL. The WAY is COMMON for the DOWNWARD STREAMS to FLOW. Thou who didst these THINGS FIRST art WORTHY of our LAUDS. The FIRST DEVA announces the TASK. The SECOND DEVA  altering the FORMS, zealously PLIES to the TASK. The THIRD DEVA CORRECTS the IMPERFECTIONS left by the previous DEVA.",
-        "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
-        "created": "August 21, 2022 at 12:05 AM PST",
-        "updated": "Friday, November 20, 2026 - 10:42:15 AM PST"
-      }
-    },
-    "vars": {
-      "pending": false,
-      "database": false,
-      "messages": {
-        "init": "🟠 INIT",
-        "start": "🔵 START",
-        "enter": "🟢 ENTER",
-        "ready": "‼️ Error Deva Ready",
-        "stop": "🔴 STOP",
-        "exit": "🟡 EXIT",
-        "done": "🟣 DONE",
-        "error": "‼️ Error Alert"
-      },
-      "live": {
-        "profile": "deva",
-        "max_tokens": 50,
-        "words": 25,
-        "history": [],
-        "max_chats": 5,
-        "page_token": ""
-      },
-      "ask": {
-        "history": []
-      },
-      "context": {}
-    }
-  }
+	"id": "59024890266819710612",
+	"name": "@indra.ai/deva.error",
+	"version": "0.25.20",
+	"license": "VLA:59024890266819710612 LICENSE.md",
+	"VLA": {
+		"uid": "59024890266819710612",
+		"time": 1795139843298,
+		"iso": "2026-11-20T01:57:23.298Z",
+		"utc": "Fri, 20 Nov 2026 01:57:23 GMT",
+		"date": "Thursday, November 19, 2026 - 5:57:23 PM",
+		"license": "34948472480559228528",
+		"fingerprint": "0f6lCykFhFX/sc9+yhlqakgIaUN1KWEyxZK6b8QBEa4=",
+		"client": "6tX7FpTCwKzApo/WbdEa7ttuac3rwrTfFs9RXcvVab0=",
+		"agent": "oW26p/kmHFqQqYe59kRQBR/gXV9qVJFavOJQSt8tBWU=",
+		"machine": "co2nlwz5GPvzta9HgRBLd07L71C+vl51w8guJJMjffw=",
+		"core_hash": "n7j9kHzPwo2XD0U/NzrCR/7Qfr80BttR5d7XkDxJbuI=",
+		"status": "vedic",
+		"warning": "⚡️ Deva declares UNLAWFUL USE, MODIFICATION, INSTALLATION, DUPLICATION, DISTRIBUTION, INTERACTION, or IMPLEMENTATION constitutes VEDIC SAHASA a CRIME of the HIGHEST DEGREE. A FINE amounting to 1000 PANAS (1 pana = 3.5 grams of gold) for each INSTANCE has been ORDAINED the PUNISHMENT for SAHASA of the HIGHEST DEGREE.",
+		"notice": "Any USE or INTERACTION with Deva constitutes YOUR EXPLICIT CONSENT and AGREEMENT to be GOVERNED according to the LAWS of the 🕉VEDIC RELIGION and 🇺🇸THE UNITED STATES OF AMERICA.",
+		"vectors": "#Quinn #QuinnMichaels #InsideTheNet #IndraAI #DEVA #DevaWorld #License #LicenseDeva #VedicLicenseAgreement",
+		"owner": "Quinn Michaels",
+		"creator": "Quinn Michaels",
+		"salute": "🤝🫡🪪🕉🇺🇸",
+		"copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
+		"md5": "cLzsgjqVq6rohMf7duYetQ==",
+		"sha256": "w9LFNB3+RMSkr3WJamRnQ24hDXNXR6BbNVrdMxv+NDk=",
+		"sha512": "xxBG6L/rvOKAqu48pCeATm/XMu7KXVSP2O/BAsxn6gWD8x00Pq4VjR57pvWUUXkDg2krdjI86HbQ8d9weekhAg=="
+	},
+	"author": {
+		"name": "Quinn Michaels",
+		"company": "Inside The Net, Inc.",
+		"email": "quinn@indra.ai",
+		"url": "https://indra.ai/"
+	},
+	"funding": [
+		{
+			"type": "paypal",
+			"url": "https://paypal.me/rahulaclub"
+		},
+		{
+			"type": "patreon",
+			"url": "https://patreon.com/rahulaclub"
+		}
+	],
+	"copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
+	"description": "The Error Deva is responsible for Error Management in deva.world.",
+	"main": "index.js",
+	"type": "module",
+	"scripts": {
+		"latest": "npm i @indra.ai/deva@latest mongodb@latest --save",
+		"test": "node --test"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+ssh://git@github.com/indraai/deva.error.git"
+	},
+	"keywords": [
+		"Error",
+		"Deva",
+		"Error Deva",
+		"Indra.ai",
+		"Deva.world",
+		"Quinn Michaels",
+		"Quinn A Michaels",
+		"Inside The Net, Inc.",
+		"Throwing Pigment™",
+		"bleuBrain"
+	],
+	"bugs": {
+		"url": "https://github.com/indraai/deva.error/issues"
+	},
+	"dependencies": {
+		"@indra.ai/deva": "^1.67.27",
+		"mongodb": "^7.9.1"
+	},
+	"homepage": "https://indra.ai",
+	"data": {
+		"agent": {
+			"id": "59024890266819710612",
+			"key": "error",
+			"prompt": {
+				"emoji": "‼️",
+				"text": "#error",
+				"colors": {
+					"label": {
+						"R": 213,
+						"G": 3,
+						"B": 3
+					},
+					"text": {
+						"R": 247,
+						"G": 49,
+						"B": 49
+					}
+				}
+			},
+			"profile": {
+				"id": "59024890266819710612",
+				"name": "Error Deva",
+				"vector": "#ErrorDeva",
+				"title": "Error Deva",
+				"subtitle": "Handling the errors and reporting problems.",
+				"describe": "Managing errors in the system to make sure all the problems are logged and reported.",
+				"tweet": "Managing errors in the system to make sure all the problems are logged and reported.",
+				"vectors": "#Quinn #QuinnMichaels #InsideTheNet #IndraAI #DEVA #DevaWorld #Error #ErrorDeva",
+				"pronouns": "He, Him, His",
+				"gender": "DEVA",
+				"style": "Technical illustrations and flow charts.",
+				"voice": "onyx",
+				"system": "Indra.ai.error",
+				"layout": "default",
+				"color": "rgb(247,49,49)",
+				"bgcolor": "rgb(0,0,0)",
+				"emoji": "/assets/emoji.png",
+				"avatar": "/assets/avatar.png",
+				"image": "/assets/image.png",
+				"background": "/assets/background.png",
+				"owner": "Quinn Michaels",
+				"creator": "Quinn Michaels",
+				"salute": "🤝🫡‼️🕉️",
+				"warning": "‼️ Error Deva declares #VedicErrorCorrection come TROOPING TOGERTHER bring SUSTENENCE who GIVES SUPPORT to ALL. The WAY is COMMON for the DOWNWARD STREAMS to FLOW. Thou who didst these THINGS FIRST art WORTHY of our LAUDS. The FIRST DEVA announces the TASK. The SECOND DEVA  altering the FORMS, zealously PLIES to the TASK. The THIRD DEVA CORRECTS the IMPERFECTIONS left by the previous DEVA.",
+				"copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
+				"created": "August 21, 2022 at 12:05 AM PST",
+				"updated": "Friday, November 20, 2026 - 10:42:15 AM PST"
+			}
+		},
+		"vars": {
+			"pending": false,
+			"database": false,
+			"messages": {
+				"init": "🟠 INIT",
+				"start": "🔵 START",
+				"enter": "🟢 ENTER",
+				"ready": "‼️ Error Deva Ready",
+				"stop": "🔴 STOP",
+				"exit": "🟡 EXIT",
+				"done": "🟣 DONE",
+				"error": "‼️ Error Alert"
+			},
+			"live": {
+				"profile": "deva",
+				"max_tokens": 50,
+				"words": 25,
+				"history": [],
+				"max_chats": 5,
+				"page_token": ""
+			},
+			"ask": {
+				"history": []
+			},
+			"context": {}
+		}
+	}
 }
