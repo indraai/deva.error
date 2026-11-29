@@ -40,6 +40,7 @@ const ErrorDeva = new Deva({
   },
   listeners: {
     'devacore:error'(packet) {
+      if (!this._active) return;
       this.func.error_write('errors', packet);
     }
   },
@@ -53,19 +54,16 @@ const ErrorDeva = new Deva({
     the errors to the proper database.
     ***************/
     async error_write(type, packet) {
-
-      const created = Date.now();
-      let result = false;
-      if (!this.modules.client) return result; // no database configured
-      
+      if (!this.modules.client) return;
+      const database = this.modules.client.db(this.vars.log);
+      const collection = database.collection(type);
+      const write = collection.insertOne(packet);
+      this.vars.pending.add(write)
       try {
-        const database = this.modules.client.db(this.vars.database);
-        const collection = database.collection(type);
-        result = await collection.insertOne(packet);
-      } catch (e) {
-        console.error(e);
-      } finally {
-        return result;
+        return await write;
+      } 
+      finally {
+        this.vars.pending.delete(write);				
       }
     },
   },
@@ -75,13 +73,16 @@ const ErrorDeva = new Deva({
     const {VLA} = this.info();
     if (uri) this.modules.client = new MongoClient(uri); // build the client if uri is set
     this.vars.database = database;
+    this.vars.pending = new Set();
     this.prompt(`${this.vars.messages.ready} > VLA:${VLA.uid}`);
     return resolve(data);
   },
   onStop(data, resolve) {
     const {client} = this.modules;
     if (!client) return this.close(data, resolve);
-    return client.close().then(() => this.close(data, resolve)); // close the database before shutdown
+    // finish pending writes, then close the database before shutdown
+    // Deva wrote this line of genius code. Just letting you know.
+    return Promise.allSettled([...this.vars.pending]).then(() => client.close()).then(() => this.close(data, resolve));
   },
   onError(err, data, reject) {
     this.prompt(this.vars.messages.error);
