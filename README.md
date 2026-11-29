@@ -11,8 +11,6 @@ install: `npm i @indra.ai/deva.error --save`
 usage: 
 ```js
 import error from '@indra.ai/deva.error';
--or-
-const error = require('@indra.ai/deva.error');
 ```
 
 ## Requirements
