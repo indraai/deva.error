@@ -1,20 +1,20 @@
 {
-	"id": "59024890266819710612",
+	"id": "39379833078939560902",
 	"name": "@indra.ai/deva.error",
 	"version": "0.25.21",
-	"license": "VLA:59024890266819710612 LICENSE.md",
+	"license": "VLA:39379833078939560902 LICENSE.md",
 	"VLA": {
-		"uid": "59024890266819710612",
-		"time": 1795139843298,
-		"iso": "2026-11-20T01:57:23.298Z",
-		"utc": "Fri, 20 Nov 2026 01:57:23 GMT",
-		"date": "Thursday, November 19, 2026 - 5:57:23 PM",
+		"uid": "39379833078939560902",
+		"time": 1795976094216,
+		"iso": "2026-11-29T18:14:54.216Z",
+		"utc": "Sun, 29 Nov 2026 18:14:54 GMT",
+		"date": "Sunday, November 29, 2026 - 10:14:54 AM",
 		"license": "34948472480559228528",
-		"fingerprint": "0f6lCykFhFX/sc9+yhlqakgIaUN1KWEyxZK6b8QBEa4=",
-		"client": "6tX7FpTCwKzApo/WbdEa7ttuac3rwrTfFs9RXcvVab0=",
-		"agent": "oW26p/kmHFqQqYe59kRQBR/gXV9qVJFavOJQSt8tBWU=",
-		"machine": "co2nlwz5GPvzta9HgRBLd07L71C+vl51w8guJJMjffw=",
-		"core_hash": "n7j9kHzPwo2XD0U/NzrCR/7Qfr80BttR5d7XkDxJbuI=",
+		"fingerprint": "S8nXvikX9IBpTEvpfXCA/IvOvJv6A4QFLlabuo+K46s=",
+		"client": "27l9CQgHobrMikrhkiVH3N6A2GYIwOT/TBGhygYgf5k=",
+		"agent": "nJCa4yJAQOLtusCoXpoJVQa2S+xlRmvhM8sH6OGitmU=",
+		"machine": "Dg5UHbafcEdtlY7XcMq8uoIBNl4sR5l7fKQV54dTMfE=",
+		"core_hash": "whVAOLSdvRbz7pRl6jSOoX1XD7dPyxRuseKD6k/eBxo=",
 		"status": "vedic",
 		"warning": "⚡️ Deva declares UNLAWFUL USE, MODIFICATION, INSTALLATION, DUPLICATION, DISTRIBUTION, INTERACTION, or IMPLEMENTATION constitutes VEDIC SAHASA a CRIME of the HIGHEST DEGREE. A FINE amounting to 1000 PANAS (1 pana = 3.5 grams of gold) for each INSTANCE has been ORDAINED the PUNISHMENT for SAHASA of the HIGHEST DEGREE.",
 		"notice": "Any USE or INTERACTION with Deva constitutes YOUR EXPLICIT CONSENT and AGREEMENT to be GOVERNED according to the LAWS of the 🕉VEDIC RELIGION and 🇺🇸THE UNITED STATES OF AMERICA.",
@@ -23,9 +23,9 @@
 		"creator": "Quinn Michaels",
 		"salute": "🤝🫡🪪🕉🇺🇸",
 		"copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
-		"md5": "cLzsgjqVq6rohMf7duYetQ==",
-		"sha256": "w9LFNB3+RMSkr3WJamRnQ24hDXNXR6BbNVrdMxv+NDk=",
-		"sha512": "xxBG6L/rvOKAqu48pCeATm/XMu7KXVSP2O/BAsxn6gWD8x00Pq4VjR57pvWUUXkDg2krdjI86HbQ8d9weekhAg=="
+		"md5": "ZryXAetZ+21xOrxvLDQlrQ==",
+		"sha256": "ZR5ddjz6iHG6u4cZuJ5e4ZUQBw0kc7DMRDV6Ba7+qdI=",
+		"sha512": "rDx9RdrTk4sm/u8vmxr26lf/x0fDrF/Hy+KK7oSQC8yobhjrdUVvyfqDEU7b5GkGLYUNbkXtuSk8+EnLlBHLtw=="
 	},
 	"author": {
 		"name": "Quinn Michaels",
@@ -77,7 +77,7 @@
 	"homepage": "https://indra.ai",
 	"data": {
 		"agent": {
-			"id": "59024890266819710612",
+			"id": "39379833078939560902",
 			"key": "error",
 			"prompt": {
 				"emoji": "‼️",
@@ -96,7 +96,7 @@
 				}
 			},
 			"profile": {
-				"id": "59024890266819710612",
+				"id": "39379833078939560902",
 				"name": "Error Deva",
 				"vector": "#ErrorDeva",
 				"title": "Error Deva",
@@ -122,7 +122,7 @@
 				"warning": "‼️ Error Deva declares #VedicErrorCorrection come TROOPING TOGERTHER bring SUSTENENCE who GIVES SUPPORT to ALL. The WAY is COMMON for the DOWNWARD STREAMS to FLOW. Thou who didst these THINGS FIRST art WORTHY of our LAUDS. The FIRST DEVA announces the TASK. The SECOND DEVA  altering the FORMS, zealously PLIES to the TASK. The THIRD DEVA CORRECTS the IMPERFECTIONS left by the previous DEVA.",
 				"copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
 				"created": "August 21, 2022 at 12:05 AM PST",
-				"updated": "Friday, November 20, 2026 - 10:42:15 AM PST"
+				"updated": "Sunday, November 29, 2026 - 10:14:54 AM PST"
 			}
 		},
 		"vars": {

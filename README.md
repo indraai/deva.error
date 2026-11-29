@@ -17,9 +17,9 @@ const error = require('@indra.ai/deva.error');
 
 ## Requirements
 
-- Node.js with npm. Error Deva's `package.json` sets no `engines`. Deva Core 1.67.8 declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
+- Node.js with npm. Error Deva's `package.json` sets no `engines`. Deva Core 1.67.27 declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
 - A project with `"type": "module"` in its `package.json`. Error Deva is an ES module.
-- `@indra.ai/deva` `^1.67.8` (Deva Core) and `mongodb` `^6.14.2`. Both install with Error Deva.
+- `@indra.ai/deva` `^1.67.27` (Deva Core) and `mongodb` `^7.9.1`. Both install with Error Deva.
 - A MongoDB server if you want errors saved. A local `mongod` at `mongodb://127.0.0.1:27017` is enough.
 
 ## Two licenses
@@ -27,7 +27,7 @@ const error = require('@indra.ai/deva.error');
 A running Deva carries two separate licenses, and each is checked on its own.
 
 - **The core license** comes through the client data as `client.VLA`. Deva Core checks it against the core package's VLA at the start of `init`.
-- **The agent license** comes through the license feature data as `features.license.devas.error`. Deva Core 1.67.8 checks it against the VLA in Error Deva's own `package.json` right after the features load and before `onInit`. Error Deva has no `onInit` of its own, so it has no license check of its own to change or remove.
+- **The agent license** comes through the license feature data as `features.license.devas.error`. Deva Core 1.67.27 checks it against the VLA in Error Deva's own `package.json` right after the features load and before `onInit`. Error Deva has no `onInit` of its own, so it has no license check of its own to change or remove.
 
 The agent check compares the sha256 of the whole VLA object, so every field has to match exactly.
 
@@ -77,7 +77,7 @@ const data = await ErrorDeva.init(client); // client data provided by your loade
 console.log(data.id.uid);
 ```
 
-When the license checks pass, Error Deva walks start, enter, done and ready. In `onReady` it reads `this.error().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database`, and prompts `‼️ Error Deva Ready > VLA:59024890266819710612`.
+When the license checks pass, Error Deva walks start, enter, done and ready. In `onReady` it reads `this.error().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database`, sets `this.vars.pending` to a new `Set` for in-flight writes, and prompts `‼️ Error Deva Ready > VLA:59024890266819710612`.
 
 To shut it down:
 
@@ -85,7 +85,7 @@ To shut it down:
 await ErrorDeva.stop();
 ```
 
-`onStop` closes the MongoDB client, if there is one, before Deva Core finishes the stop chain.
+`onStop` waits for every pending `error_write` to settle, then closes the MongoDB client, if there is one, before Deva Core finishes the stop chain. A write that fails while `onStop` waits does not hold up the close.
 
 ## When Error Deva refuses to start
 
@@ -102,7 +102,9 @@ A stopped Deva can start again. Call `init()` again with a client whose license 
 
 Whenever a Deva calls `this.err(err, packet, reject)`, Deva Core builds an error record with the error's name, message and stack, the agent, the client, the packet that failed and the md5, sha256 and sha512 hashes, and talks it on `devacore:error`. Error Deva's `devacore:error` listener hands that record to `error_write('errors', packet)`, which saves it to the `errors` collection.
 
-If there is no MongoDB client, `error_write` returns `false` without writing. If the insert fails, it logs the failure with `console.error` and returns `false`, so a failure in the error writer never starts a new error loop.
+If there is no MongoDB client, `error_write` returns without writing. If the insert fails, `error_write` rejects with the original MongoDB error. It does not catch the failure, print it, or call `this.err`, so a failed write never starts a new error loop through `devacore:error`. The `devacore:error` listener does not wait on `error_write`, so a failed insert there surfaces as an unhandled rejection in the process that runs Error Deva.
+
+Each insert is kept in `this.vars.pending` until it settles, so `onStop` can wait for it before closing the MongoDB client. Once the Deva is offline, the listener skips new writes.
 
 When Error Deva itself errors, its `onError` prompts `‼️ Error Alert`, logs the error to the console, and rejects with the original error.
 
@@ -110,11 +112,11 @@ When Error Deva itself errors, its `onError` prompts `‼️ Error Alert`, logs 
 
 | Name | Kind | What it does |
 | --- | --- | --- |
-| `devacore:error` | listener | Calls `this.func.error_write('errors', packet)` for each error record. |
-| `error_write(type, packet)` | func | Inserts `packet` into the `type` collection of `this.vars.database`. Returns the insert result, or `false` with no client or on failure. |
+| `devacore:error` | listener | Returns when the Deva is offline, otherwise calls `this.func.error_write('errors', packet)` for each error record. |
+| `error_write(type, packet)` | func | Inserts `packet` into the `type` collection of `this.vars.database` and tracks the insert in `this.vars.pending` until it settles. Returns the insert result, returns nothing with no client, and rejects with the MongoDB error when the insert fails. |
 | `translate`, `parse`, `process` | utils | Each returns its input trimmed. |
-| `onReady` | lifecycle | Builds the MongoDB client from the error feature data and prompts the ready message. |
-| `onStop` | lifecycle | Closes the MongoDB client, then calls `this.close(data, resolve)`. |
+| `onReady` | lifecycle | Builds the MongoDB client from the error feature data, sets `this.vars.pending` to a new `Set`, and prompts the ready message. |
+| `onStop` | lifecycle | Waits for the pending writes with `Promise.allSettled`, closes the MongoDB client, then calls `this.close(data, resolve)`. |
 | `onError` | lifecycle | Prompts the error message, logs the error, and returns `reject(err)` or `Promise.reject(err)`. |
 | `modules.client` | module | The `MongoClient`, set in `onReady` when a `uri` is given. |
 
@@ -122,11 +124,13 @@ When Error Deva itself errors, its `onError` prompts `‼️ Error Alert`, logs 
 
 The `vars` in `package.json` hold:
 
+- `pending`: `false` until `onReady` sets it to a `Set` of in-flight writes.
+- `database`: `false` until `onReady` sets it from the error feature data.
 - `messages`: the prompt text for `init`, `start`, `enter`, `ready`, `stop`, `exit`, `done` and `error`.
 - `live` and `ask`: settings carried in the agent data.
 - `context`: empty.
 
-`this.vars.database` is set in `onReady` from the error feature data.
+`this.vars.database` and `this.vars.pending` are set in `onReady`.
 
 ## Testing
 
@@ -142,7 +146,7 @@ npm test
 MONGO_URI="mongodb://127.0.0.1:27018" npm test
 ```
 
-The tests always write to their own database, `deva_error_test`, and drop it when they finish. Only the server can change, so the cleanup never touches another database. If MongoDB can't be reached, the two MongoDB tests are skipped with a message and the rest still run.
+The tests always write to their own database, `deva_error_test`, and drop it when they finish. Only the server can change, so the cleanup never touches another database. If MongoDB can't be reached, the two MongoDB tests are skipped with a message and the rest still run. The drain tests use a fake MongoDB client in code, so they run without a server.
 
 The tests build a stub client in code from the core VLA in `@indra.ai/deva/package.json` and the VLA in this package's `package.json`, so no client file is needed. They cover:
 
@@ -153,6 +157,9 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 - error utils answer with trimmed text
 - error_write saves a packet to the test database (MongoDB)
 - a devacore:error event is written to the errors collection (MongoDB)
+- onStop waits for a pending error_write before client.close
+- onStop drains a write started by the devacore:error listener
+- a failed pending error_write hard fails and does not block client.close
 - error stops through the full chain
 - error refuses to start with a bad agent VLA
 
@@ -171,5 +178,5 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 
 Copyright ©2000-2026 Quinn Michaels; All rights reserved.  
 Owner Signature Required For Lawful Use.  
-Distributed under VLA:59024890266819710612 LICENSE.md  
-Thursday, November 19, 2026 - 5:57:23 PM PST
+Distributed under VLA:39379833078939560902 LICENSE.md  
+Sunday, November 29, 2026 - 10:14:54 AM PST
