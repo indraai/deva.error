@@ -39,7 +39,7 @@ Error Deva reads two features from the client you pass to `init()`. The feature 
 		"concerns": [],
 		"global": [],
 		"devas": {
-			"error": {"uid": "59024890266819710612"}
+			"error": {"uid": "39379833078939560902"}
 		}
 	},
 	"error": {
@@ -75,7 +75,7 @@ const data = await ErrorDeva.init(client); // client data provided by your loade
 console.log(data.id.uid);
 ```
 
-When the license checks pass, Error Deva walks start, enter, done and ready. In `onReady` it reads `this.error().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database`, sets `this.vars.pending` to a new `Set` for in-flight writes, and prompts `‼️ Error Deva Ready > VLA:59024890266819710612`.
+When the license checks pass, Error Deva walks start, enter, done and ready. In `onReady` it reads `this.error().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database`, sets `this.vars.pending` to a new `Set` for in-flight writes, and prompts `‼️ Error Deva Ready > VLA:39379833078939560902`.
 
 To shut it down:
 
