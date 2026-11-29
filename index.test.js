@@ -2,8 +2,8 @@
 // Error Deva Test File
 // Copyright ©2000-2026 Quinn Michaels; All rights reserved.  
 // Owner Signature Required For Lawful Use.  
-// Distributed under VLA:39379833078939560902 LICENSE.md
-// Sunday, November 29, 2026 - 10:14:54 AM PST
+// Distributed under VLA:59024890266819710612 LICENSE.md
+// Thursday, November 19, 2026 - 5:57:23 PM PST
 
 // run with: npm test
 // MongoDB tests use a local server at mongodb://127.0.0.1:27017 by default. Set MONGO_URI to use another one.
@@ -151,6 +151,81 @@ test('a devacore:error event is written to the errors collection', {skip: MONGO_
 	assert.equal(doc.error.name, 'Error');
 	assert.equal(doc.error.message, message);
 	for (const t of TIERS) assert.equal(typeof doc[t], 'string', `${t} hash on the error document`);
+});
+
+// a fake MongoDB client for the drain tests: insertOne hands back a deferred promise the test settles by hand,
+// and every settled write and the close are pushed to events so the test can check the order.
+const fakeClient = (events, writes) => ({
+	db: () => ({
+		collection: type => ({
+			insertOne: packet => {
+				let release, fail;
+				const write = new Promise((res, rej) => {release = res; fail = rej;});
+				writes.push({type, packet, release, fail});
+				return write.finally(() => events.push(`write:${packet.test}`));
+			},
+		}),
+	}),
+	close: async () => {events.push('close');},
+});
+const tick = (ms = 50) => new Promise(r => setTimeout(r, ms));
+
+// start a fresh Error Deva and swap its MongoClient for the fake one.
+async function drainDeva(name) {
+	const {default: DRAIN} = await import(`./index.js?${name}`);
+	await DRAIN.init(client());
+	if (DRAIN.modules.client) await DRAIN.modules.client.close(); // the real client never connected, close it before the swap
+	const events = [], writes = [];
+	DRAIN.modules.client = fakeClient(events, writes);
+	return {DRAIN, events, writes};
+}
+
+test('onStop waits for a pending error_write before client.close', async () => {
+	assert.equal(pkg.data.vars.pending, false, 'vars.pending starts false in the package');
+	const {DRAIN, events, writes} = await drainDeva('drain');
+	assert.ok(DRAIN.vars.pending instanceof Set, 'onReady makes vars.pending a Set');
+	const logged = DRAIN.func.error_write(COLLECTION, {test: 'drain-write-1'});
+	assert.equal(DRAIN.vars.pending.size, 1, 'the in-flight write is tracked');
+	const stopped = DRAIN.stop();
+	await tick();
+	assert.deepEqual(events, [], 'client.close waits while the write is pending');
+	writes[0].release({acknowledged: true});
+	assert.equal((await logged).acknowledged, true, 'the write finishes');
+	const data = await stopped;
+	assert.deepEqual(events, ['write:drain-write-1', 'close'], 'the write settles before client.close');
+	assert.equal(data.key, 'shutdown', 'the chain still ends on shutdown');
+});
+
+// the devacore:error listener calls error_write without waiting, so onStop has to drain it.
+test('onStop drains a write started by the devacore:error listener', async () => {
+	const {DRAIN, events, writes} = await drainDeva('drainevent');
+	DRAIN.talk('devacore:error', {test: 'drain-event-1', key: 'error'});
+	assert.equal(writes.length, 1, 'the listener started a write');
+	assert.equal(writes[0].type, COLLECTION, 'the listener writes to the errors collection');
+	assert.equal(DRAIN.vars.pending.size, 1, 'the listener write is tracked');
+	const stopped = DRAIN.stop();
+	await tick();
+	assert.deepEqual(events, [], 'client.close waits while the listener write is pending');
+	writes[0].release({acknowledged: true});
+	await stopped;
+	assert.deepEqual(events, ['write:drain-event-1', 'close'], 'the listener write settles before client.close');
+});
+
+test('a failed pending error_write hard fails and does not block client.close', async () => {
+	const {DRAIN, events, writes} = await drainDeva('drainfail');
+	const prompts = [];
+	const onErrorPrompt = DRAIN.vars.messages.error; // read it now, shutdown clears vars
+	DRAIN.listen('devacore:prompt', packet => prompts.push(packet.text));
+	const logged = DRAIN.func.error_write(COLLECTION, {test: 'drain-fail-1'});
+	const stopped = DRAIN.stop();
+	await tick();
+	assert.deepEqual(events, [], 'client.close waits while the write is pending');
+	writes[0].fail(new Error('fake write failure'));
+	await assert.rejects(logged, {message: 'fake write failure'}, 'error_write rejects with the raw write error');
+	assert.ok(!prompts.includes(onErrorPrompt), 'the failure does not go through onError');
+	const data = await stopped;
+	assert.deepEqual(events, ['write:drain-fail-1', 'close'], 'client.close still runs after the failed write');
+	assert.equal(data.key, 'shutdown');
 });
 
 test('error stops through the full chain', async () => {
