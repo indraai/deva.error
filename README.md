@@ -41,7 +41,7 @@ Error Deva reads two features from the client you pass to `init()`. The feature 
 		"concerns": [],
 		"global": [],
 		"devas": {
-			"error": {"uid": "39379833078939560902"}
+			"error": {"uid": "58358091578087161518"}
 		}
 	},
 	"error": {
@@ -77,7 +77,7 @@ const data = await ErrorDeva.init(client); // client data provided by your loade
 console.log(data.id.uid);
 ```
 
-When the license checks pass, Error Deva walks start, enter, done and ready. In `onReady` it reads `this.error().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database`, sets `this.vars.pending` to a new `Set` for in-flight writes, and prompts `‼️ Error Deva Ready > VLA:39379833078939560902`.
+When the license checks pass, Error Deva walks start, enter, done and ready. In `onReady` it reads `this.error().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database`, sets `this.vars.pending` to a new `Set` for in-flight writes, and prompts `‼️ Error Deva Ready > VLA:58358091578087161518`.
 
 To shut it down:
 
@@ -178,5 +178,5 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 
 Copyright ©2000-2026 Quinn Michaels; All rights reserved.  
 Owner Signature Required For Lawful Use.  
-Distributed under VLA:39379833078939560902 LICENSE.md  
-Sunday, November 29, 2026 - 10:14:54 AM PST
+Distributed under VLA:58358091578087161518 LICENSE.md  
+Wednesday, December 2, 2026 - 11:34:23 AM PST

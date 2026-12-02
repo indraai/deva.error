@@ -2,8 +2,8 @@
 // Error Deva Test File
 // Copyright ©2000-2026 Quinn Michaels; All rights reserved.  
 // Owner Signature Required For Lawful Use.  
-// Distributed under VLA:39379833078939560902 LICENSE.md
-// Sunday, November 29, 2026 - 10:14:54 AM PST
+// Distributed under VLA:58358091578087161518 LICENSE.md
+// Wednesday, December 2, 2026 - 11:34:23 AM PST
 
 
 // run with: npm test
@@ -23,7 +23,9 @@ const PLACEHOLDER = /::[a-z-]+::|\{\{profile\.[a-z]+\}\}/;
 
 // test database: the uri can change, the database name is fixed so the after hook only ever drops the test database.
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017';
+const CLIENT_ID = `${Date.now()}${Math.floor(Math.random() * 1e7)}`.padEnd(20, '0').slice(0, 20);
 const MONGO_DB = 'deva_error_test';
+const MONGO_DB_ID = `${MONGO_DB}_${CLIENT_ID}`;
 const COLLECTION = 'errors'; // the collection the devacore:error listener writes to.
 const TEST_ID = `error-test-${Date.now()}`;
 
@@ -38,7 +40,7 @@ if (MONGO_SKIP) console.log(`⏭️ ${MONGO_SKIP}`);
 // stub client built in code: the core VLA for the core check, the agent VLA for Error Deva
 // and the mongo settings for the error feature.
 const client = (agentVLA = pkg.VLA) => ({
-	id: '00000000000000000000',
+	id: CLIENT_ID,
 	key: 'client',
 	VLA: structuredClone(core.VLA),
 	prompt: {
@@ -50,7 +52,7 @@ const client = (agentVLA = pkg.VLA) => ({
 		},
 	},
 	profile: {
-		id: '00000000000000000000',
+		id: CLIENT_ID,
 		name: 'Test Client',
 		describe: 'Test client for Error Deva',
 		lang: 'en',
@@ -78,7 +80,7 @@ const client = (agentVLA = pkg.VLA) => ({
 // wait for the listener to write a document, since the devacore:error listener doesn't wait on the insert.
 async function findDoc(query, tries = 30) {
 	for (let i = 0; i < tries; i++) {
-		const doc = await mongo.db(MONGO_DB).collection(COLLECTION).findOne(query);
+		const doc = await mongo.db(MONGO_DB_ID).collection(COLLECTION).findOne(query);
 		if (doc) return doc;
 		await new Promise(r => setTimeout(r, 100));
 	}
@@ -88,7 +90,7 @@ async function findDoc(query, tries = 30) {
 let errorClient = false; // Error Deva's own MongoClient, kept so the after hook can close it.
 
 after(async () => {
-	if (!MONGO_SKIP) await mongo.db(MONGO_DB).dropDatabase();
+	if (!MONGO_SKIP) await mongo.db(MONGO_DB_ID).dropDatabase();
 	await mongo.close();
 	if (errorClient) await errorClient.close();
 });
@@ -114,7 +116,7 @@ test('error comes online and walks to ready', async () => {
 	for (const t of TIERS) assert.equal(typeof data[t], 'string', `${t} hash`);
 	assert.ok(prompts.includes(`${ERROR.vars.messages.ready} > VLA:${pkg.VLA.uid}`), 'onReady prompts the ready message');
 	assert.ok(ERROR.modules.client instanceof MongoClient, 'onReady builds the MongoClient');
-	assert.equal(ERROR.vars.database, MONGO_DB, 'onReady sets the database');
+	assert.equal(ERROR.vars.database, MONGO_DB_ID, 'onReady sets the database');
 	errorClient = ERROR.modules.client;
 });
 
