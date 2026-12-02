@@ -21,7 +21,6 @@ const STAGES = ['start', 'enter', 'done', 'ready'];
 const TIERS = ['md5', 'sha256', 'sha512'];
 const PLACEHOLDER = /::[a-z-]+::|\{\{profile\.[a-z]+\}\}/;
 
-// test database: the uri can change, the database name is fixed so the after hook only ever drops the test database.
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017';
 const CLIENT_ID = `${Date.now()}${Math.floor(Math.random() * 1e7)}`.padEnd(20, '0').slice(0, 20);
 const MONGO_DB = 'deva_error_test';
