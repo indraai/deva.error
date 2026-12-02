@@ -72,7 +72,7 @@ const ErrorDeva = new Deva({
 		const {uri,database} = this.error().global?.mongo || {};
 		const {VLA} = this.info();
 		if (uri) this.modules.client = new MongoClient(uri); // build the client if uri is set
-		this.vars.database = database;
+		this.vars.database = `${database}_${this.client().id}`;
 		this.vars.pending = new Set();
 		this.prompt(`${this.vars.messages.ready} > VLA:${VLA.uid}`);
 		return resolve(data);

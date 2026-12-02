@@ -1,5 +1,7 @@
 # Error Deva
 
+[![npm](https://img.shields.io/npm/v/@indra.ai/deva.error)](https://www.npmjs.com/package/@indra.ai/deva.error) [![Tests](https://github.com/indraai/deva.error/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.error/actions/workflows/test.yml)
+
 The Error Deva
 
 The Error Deva is a specialized module in the Indra.ai ecosystem designed to handle, capture, and report errors across Deva Core and its connected agents. It provides a consistent and structured way to log, trace, and escalate issues while preserving full chain-of-custody with cryptographic validation. This ensures that every error event is not only recorded for debugging but also backed by verifiable hashes, making the records secure, auditable, and reliable.
@@ -15,7 +17,7 @@ import error from '@indra.ai/deva.error';
 
 ## Requirements
 
-- Node.js with npm. Error Deva's `package.json` sets no `engines`. Deva Core 1.67.27 declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
+- Node.js with npm. Error Deva's `package.json` sets no `engines`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
 - A project with `"type": "module"` in its `package.json`. Error Deva is an ES module.
 - `@indra.ai/deva` `^1.67.27` (Deva Core) and `mongodb` `^7.9.1`. Both install with Error Deva.
 - A MongoDB server if you want errors saved. A local `mongod` at `mongodb://127.0.0.1:27017` is enough.

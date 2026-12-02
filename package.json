@@ -71,10 +71,19 @@
 		"url": "https://github.com/indraai/deva.error/issues"
 	},
 	"dependencies": {
-		"@indra.ai/deva": "^1.67.27",
+		"@indra.ai/deva": "^1.68.4",
 		"mongodb": "^7.9.1"
 	},
-	"homepage": "https://indra.ai",
+	"homepage": "https://deva.world/devas/error",
+	"eslintConfig": {
+		"parserOptions": {
+			"ecmaVersion": 6
+		}
+	},
+	"engines": {
+		"npm": ">=9.5.1",
+		"node": ">=22"
+	},
 	"data": {
 		"agent": {
 			"id": "39379833078939560902",
