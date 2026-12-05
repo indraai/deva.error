@@ -117,7 +117,6 @@ When Error Deva itself errors, its `onError` prompts `‼️ Error Alert`, logs 
 | `translate`, `parse`, `process` | utils | Each returns its input trimmed. |
 | `onReady` | lifecycle | Builds the MongoDB client from the error feature data, sets `this.vars.pending` to a new `Set`, and prompts the ready message. |
 | `onStop` | lifecycle | Waits for the pending writes with `Promise.allSettled`, closes the MongoDB client, then calls `this.close(data, resolve)`. |
-| `onError` | lifecycle | Prompts the error message, logs the error, and returns `reject(err)` or `Promise.reject(err)`. |
 | `modules.client` | module | The `MongoClient`, set in `onReady` when a `uri` is given. |
 
 `methods` and `devas` are empty.
