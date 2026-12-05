@@ -17,7 +17,7 @@ import error from '@indra.ai/deva.error';
 
 ## Requirements
 
-- Node.js with npm. Error Deva's `package.json` sets no `engines`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
+- Node.js with npm. Error Deva's `package.json` sets `"node": ">=22"` and `"npm": ">=9.5.1"`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
 - A project with `"type": "module"` in its `package.json`. Error Deva is an ES module.
 - `@indra.ai/deva` (Deva Core) and `mongodb`. Both install with Error Deva.
 - A MongoDB server if you want errors saved. A local `mongod` at `mongodb://127.0.0.1:27017` is enough.
@@ -66,7 +66,7 @@ const devas = {error: pkg.VLA}; // goes in features.license.devas
 ```
 
 - `error.global.mongo.uri` is the MongoDB connection string. If it is not set, Error Deva still comes online but builds no MongoDB client, and nothing is saved.
-- `error.global.mongo.database` is the database Error Deva writes to. Errors go to its `errors` collection.
+- `error.global.mongo.database` is the database name Error Deva writes to. `onReady` stores it in `this.vars.database` as `${database}_${client_id}`. Errors go to its `errors` collection.
 
 ## Load it
 
@@ -77,7 +77,7 @@ const data = await ErrorDeva.init(client); // client data provided by your loade
 console.log(data.id.uid);
 ```
 
-When the license checks pass, Error Deva walks start, enter, done and ready. In `onReady` it reads `this.error().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database`, sets `this.vars.pending` to a new `Set` for in-flight writes, and prompts `‼️ Error Deva Ready > VLA:58358091578087161518`.
+When the license checks pass, Error Deva walks start, enter, done and ready. In `onReady` it reads `this.error().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, sets `this.vars.database` to `${database}_${client_id}`, sets `this.vars.pending` to a new `Set` for in-flight writes, and prompts `‼️ Error Deva Ready > VLA:58358091578087161518`.
 
 To shut it down:
 
@@ -124,7 +124,7 @@ When Error Deva itself errors, its `onError` prompts `‼️ Error Alert`, logs 
 The `vars` in `package.json` hold:
 
 - `pending`: `false` until `onReady` sets it to a `Set` of in-flight writes.
-- `database`: `false` until `onReady` sets it from the error feature data.
+- `database`: `false` until `onReady` sets it to `${database}_${client_id}`, using the database name from the error feature data.
 - `messages`: the prompt text for `init`, `start`, `enter`, `ready`, `stop`, `exit`, `done` and `error`.
 - `live` and `ask`: settings carried in the agent data.
 - `context`: empty.
@@ -145,7 +145,7 @@ npm test
 MONGO_URI="mongodb://127.0.0.1:27018" npm test
 ```
 
-The tests always write to their own database, `deva_error_test`, and drop it when they finish. Only the server can change, so the cleanup never touches another database. If MongoDB can't be reached, the two MongoDB tests are skipped with a message and the rest still run. The drain tests use a fake MongoDB client in code, so they run without a server.
+The tests always write to their own database, `deva_error_test_${client.id}`, and drop it when they finish. Only the server can change, so the cleanup never touches another database. If MongoDB can't be reached, the two MongoDB tests are skipped with a message and the rest still run. The drain tests use a fake MongoDB client in code, so they run without a server.
 
 The tests build a stub client in code from the core VLA in `@indra.ai/deva/package.json` and the VLA in this package's `package.json`, so no client file is needed. They cover:
 
