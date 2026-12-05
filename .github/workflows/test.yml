@@ -18,7 +18,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    services: 
+    services:
       mongodb:
         image: mongo:7
         ports:
@@ -38,4 +38,3 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm test
-      
