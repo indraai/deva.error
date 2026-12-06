@@ -5,9 +5,4 @@
 // Distributed under VLA:58358091578087161518 LICENSE.md
 // Wednesday, December 2, 2026 - 11:34:23 AM PST
 
-export default {
-	async error(packet) {
-		const error = await this.methods.sign('error', 'default', packet);
-		return error;
-	}
-};
+export default {};

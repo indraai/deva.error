@@ -168,7 +168,7 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 | --- | --- |
 | `index.js` | The Error Deva. |
 | `package.json` | Package info, the package VLA, and the agent and vars data under `data`. |
-| `feature/methods.js` | An `error(packet)` feature method that signs the packet with `this.methods.sign('error', 'default', packet)`. |
+| `feature/methods.js` | Feature methods that the feature loader binds at runtime (empty for now). |
 | `help/main.feecting` | The main help page and the license block. |
 | `help/corpus.feecting` | The help corpus. |
 | `index.test.js` | The tests. |
