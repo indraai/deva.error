@@ -71,7 +71,7 @@
 		"url": "https://github.com/indraai/deva.error/issues"
 	},
 	"dependencies": {
-		"@indra.ai/deva": "^1.68.13",
+		"@indra.ai/deva": "^1.68.18",
 		"mongodb": "^7.10.0"
 	},
 	"homepage": "https://deva.world/devas/error",
