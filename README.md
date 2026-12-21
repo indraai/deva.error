@@ -1,6 +1,6 @@
 # Error Deva
 
-[![npm](https://img.shields.io/npm/v/@indra.ai/deva.error)](https://www.npmjs.com/package/@indra.ai/deva.error) [![Tests](https://github.com/indraai/deva.error/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.error/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/@indra.ai/deva.error)](https://www.npmjs.com/package/@indra.ai/deva.error) [![Tests](https://github.com/indraai/deva.error/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.error/actions/workflows/test.yml) [![Publish](https://github.com/indraai/deva.error/actions/workflows/publish.yml/badge.svg)](https://github.com/indraai/deva.error/actions/workflows/publish.yml)
 
 The Error Deva
 
